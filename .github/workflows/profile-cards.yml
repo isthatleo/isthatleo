@@ -31,7 +31,7 @@ jobs:
       - name: Fetch public GitHub data
         run: npm run fetch
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Render profile cards
         run: npm run render
       - name: Validate SVG files
