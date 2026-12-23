@@ -49,8 +49,8 @@ for(const [mode,t] of Object.entries(theme)){
 await fs.mkdir('cards',{recursive:true});
 for(const [name,svg] of Object.entries(cards))await fs.writeFile(path.join('cards',name+'.svg'),svg);
 const picture=(name,width='100%')=>`<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/${name}-dark.svg"><img src="./cards/${name}-light.svg" width="${width}" alt="${name.replaceAll('-',' ')} card for Leonard Lomude"></picture>`;
-const projects=cfg.projects.map((p,i)=>`<a href="${esc(p.url)}">${picture('project-'+(i+1),'49%')}</a>`).join('\\n');
-const links=cfg.links.map((p,i)=>`<a href="${esc(p.url)}">${picture('link-'+(i+1),'23%')}</a>`).join('\\n');
-const readme=`# ${cfg.name}\\n\\n${picture('hero')}\\n\\n${picture('about')}\\n\\n${picture('stack')}\\n\\n<div align="center">\\n  <a href="https://github.com/isthatleo?tab=repositories">${picture('stats','49%')}</a>\\n  <a href="https://github.com/isthatleo?tab=repositories">${picture('languages','49%')}</a>\\n</div>\\n\\n${picture('streak')}\\n\\n${picture('projects-heading')}\\n\\n<div align="center">\\n${projects}\\n</div>\\n\\n<div align="center">\\n${links}\\n</div>\\n\\n${picture('footer')}\\n`;
+const projects=cfg.projects.map((p,i)=>`<a href="${esc(p.url)}">${picture('project-'+(i+1),'49%')}</a>`).join('\n');
+const links=cfg.links.map((p,i)=>`<a href="${esc(p.url)}">${picture('link-'+(i+1),'23%')}</a>`).join('\n');
+const readme=`# ${cfg.name}\n\n${picture('hero')}\n\n${picture('about')}\n\n${picture('stack')}\n\n<div align="center">\n  <a href="https://github.com/isthatleo?tab=repositories">${picture('stats','49%')}</a>\n  <a href="https://github.com/isthatleo?tab=repositories">${picture('languages','49%')}</a>\n</div>\n\n${picture('streak')}\n\n${picture('projects-heading')}\n\n<div align="center">\n${projects}\n</div>\n\n<div align="center">\n${links}\n</div>\n\n${picture('footer')}\n`;
 await fs.writeFile('README.md',readme);
 console.log(`Rendered ${Object.keys(cards).length} animated light/dark SVG cards${sample?' with Sample data labels':''}.`);
