@@ -27,6 +27,8 @@ jobs:
           node-version: 22
       - name: Install pinned dependencies and create lockfile
         run: npm install --no-audit --no-fund
+      - name: Check Node.js module syntax
+        run: npm run check
       - name: Fetch public GitHub data
         run: npm run fetch
         env:
