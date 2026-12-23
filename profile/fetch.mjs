@@ -3,7 +3,8 @@ import path from 'node:path';
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) {
-  console.log('GITHUB_TOKEN is not set; skipping live fetch. The renderer will mark fallback values as Sample data.');
+  await fs.rm(new URL('./data/github.json', import.meta.url), {force:true});
+  console.log('GITHUB_TOKEN is not set; removed any cached live data and skipped the fetch. The renderer will mark fallback values as Sample data.');
   process.exit(0);
 }
 const config = JSON.parse(await fs.readFile(new URL('./config.json', import.meta.url), 'utf8'));
@@ -21,7 +22,6 @@ const query = `query Profile($login: String!) {
       }
     }
   }
-  commits: search(query: "author:isthatleo", type: COMMIT, first: 1) { issueCount }
   pullRequests: search(query: "author:isthatleo type:pr", type: ISSUE, first: 1) { issueCount }
   issues: search(query: "author:isthatleo type:issue", type: ISSUE, first: 1) { issueCount }
 }`;
@@ -67,7 +67,7 @@ const currentEnd=current?days[cursor+current]?.date??null:null;
 const result={
   fetchedAt:new Date().toISOString(),username:config.username,followers:user.followers.totalCount,
   contributions:user.contributionsCollection.contributionCalendar,
-  stats:{commits:payload.data.commits.issueCount,prs:payload.data.pullRequests.issueCount,issues:payload.data.issues.issueCount,stars:repos.reduce((n,r)=>n+r.stargazerCount,0),repos:user.repositories.totalCount},
+  stats:{commits:user.contributionsCollection.totalCommitContributions,prs:user.contributionsCollection.totalPullRequestContributions,issues:user.contributionsCollection.totalIssueContributions,stars:repos.reduce((n,r)=>n+r.stargazerCount,0),repos:user.repositories.totalCount},
   streaks:{current,currentStart,currentEnd,longest:longest.length,longestStart:longest.start,longestEnd:longest.end},
   languages:[...languages.values()].sort((a,b)=>b.size-a.size).slice(0,8),
   repositories:repos.map(r=>({name:r.name,url:r.url,description:r.description,stars:r.stargazerCount,language:r.primaryLanguage?.name??'Other'}))
