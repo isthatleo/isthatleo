@@ -1,0 +1,20 @@
+{
+  "name": "isthatleo-pixel-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated contribution-grid SVG cards for the isthatleo GitHub profile.",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "npm run fetch && npm run render",
+    "preview": "node profile/preview.mjs",
+    "check": "node --check profile/fetch.mjs && node --check profile/render.mjs && node --check profile/preview.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.33.5",
+    "simple-icons": "14.15.0",
+    "subset-font": "2.4.0",
+    "@fontsource/jetbrains-mono": "5.2.6"
+  }
+}

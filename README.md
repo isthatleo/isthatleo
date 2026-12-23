@@ -1,45 +1,32 @@
+# Leonard Lomude
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/hero-dark.svg"><img src="./cards/hero-light.svg" width="100%" alt="Pixel-art portrait and Leonard Lomude profile header"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/about-dark.svg"><img src="./cards/about-light.svg" width="100%" alt="About Leonard, displayed as a Git commit history"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/stack-dark.svg"><img src="./cards/stack-light.svg" width="100%" alt="Technology stack and tool logos"></picture>
+
 <div align="center">
-  <img src="./cards/hero.svg" width="100%" alt="NOTLXNRD — Leonard Lomude, software engineer and product builder" />
+  <a href="https://github.com/isthatleo?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/stats-dark.svg"><img src="./cards/stats-light.svg" width="49%" alt="GitHub commits, pull requests, issues, stars and repositories"></picture></a>
+  <a href="https://github.com/isthatleo?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/languages-dark.svg"><img src="./cards/languages-light.svg" width="49%" alt="Programming language distribution"></picture></a>
+</div>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/streak-dark.svg"><img src="./cards/streak-light.svg" width="100%" alt="GitHub contribution calendar and streak statistics"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/projects-heading-dark.svg"><img src="./cards/projects-heading-light.svg" width="100%" alt="Selected projects heading"></picture>
+
+<div align="center">
+  <a href="https://github.com/isthatleo/automatic-octo-spork/tree/main/nancy-billion"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-1-dark.svg"><img src="./cards/project-1-light.svg" width="49%" alt="NÅNCY / BILLION — governed AI engineering assistant"></picture></a>
+  <a href="https://github.com/isthatleo/voicestudio"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-2-dark.svg"><img src="./cards/project-2-light.svg" width="49%" alt="VoiceStudio — voice and audio platform"></picture></a>
+  <a href="https://github.com/isthatleo/joan"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-3-dark.svg"><img src="./cards/project-3-light.svg" width="49%" alt="Joan — healthcare software"></picture></a>
+  <a href="https://github.com/isthatleo/trade-journal"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-4-dark.svg"><img src="./cards/project-4-light.svg" width="49%" alt="Trade Journal — trading journal and analytics"></picture></a>
 </div>
 
 <div align="center">
-  <a href="https://leonardlomude.vercel.app">PORTFOLIO</a> &nbsp;·&nbsp;
-  <a href="https://github.com/isthatleo?tab=repositories">GITHUB</a> &nbsp;·&nbsp;
-  <a href="https://github.com/isthatleo/automatic-octo-spork/tree/main/nancy-billion">NÅNCY / BILLION</a>
+  <a href="https://instagram.com/YOUR_HANDLE"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-1-dark.svg"><img src="./cards/link-1-light.svg" width="23%" alt="Instagram profile link"></picture></a>
+  <a href="https://github.com/isthatleo"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-2-dark.svg"><img src="./cards/link-2-light.svg" width="23%" alt="GitHub profile link"></picture></a>
+  <a href="https://www.linkedin.com/in/YOUR_HANDLE/"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-3-dark.svg"><img src="./cards/link-3-light.svg" width="23%" alt="LinkedIn profile link"></picture></a>
+  <a href="mailto:YOUR_EMAIL"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-4-dark.svg"><img src="./cards/link-4-light.svg" width="23%" alt="Email contact link"></picture></a>
 </div>
 
-<div align="center">
-  <img src="./cards/contribution-graph.svg" width="100%" alt="Animated GitHub contribution calendar for the last year" />
-</div>
-
-<div align="center">
-  <img src="./cards/activity.svg" width="100%" alt="Monthly GitHub contributions, current streak, active days and busiest day" />
-</div>
-
-<div align="center">
-  <a href="https://leonardlomude.vercel.app"><img src="./cards/tiles/build.svg" width="32.5%" alt="Build — software, products and engineering" /></a>
-  <a href="https://github.com/isthatleo?tab=repositories"><img src="./cards/tiles/systems.svg" width="32.5%" alt="Systems — architecture, open source and code" /></a>
-  <a href="https://github.com/isthatleo/automatic-octo-spork/tree/main/nancy-billion"><img src="./cards/tiles/ai-lab.svg" width="32.5%" alt="AI Lab — agents, memory and multimodal systems" /></a>
-</div>
-
-## WHAT I'M BUILDING
-
-I'm Leonard Lomude — an independent software engineer working across **AI systems, product engineering and business software**.
-
-I care about the full chain: understanding the problem, shaping the architecture, building the interface, engineering the data layer and making the product reliable in the real world.
-
-Based in Kampala, Uganda. Building for a wider world.
-
-## SELECTED WORK
-
-<a href="https://github.com/isthatleo/automatic-octo-spork/tree/main/nancy-billion"><img src="./cards/repos/nancy.svg" width="100%" alt="NÅNCY / BILLION — private-first AI assistant platform" /></a>
-
-<a href="https://github.com/isthatleo/notlxnrd"><img src="./cards/repos/notlxnrd-os.svg" width="100%" alt="NOTLXNRD.OS — personal software platform" /></a>
-
-<a href="https://leonardlomude.vercel.app"><img src="./cards/repos/roxan.svg" width="100%" alt="ROXAN — education operations software" /></a>
-
-<a href="https://leonardlomude.vercel.app"><img src="./cards/repos/trade-titans.svg" width="100%" alt="TRADE TITANS — trading education and operations tooling" /></a>
-
----
-
-<sub>Software engineering · AI infrastructure · Product design · Kampala, Uganda</sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./cards/footer-dark.svg"><img src="./cards/footer-light.svg" width="100%" alt="Animated terminal footer showing git push origin main and Everything up-to-date"></picture>

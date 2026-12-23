@@ -1,0 +1,59 @@
+name: Generate profile cards
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'profile/**'
+      - '!profile/data/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install pinned dependencies and create lockfile
+        run: npm install --no-audit --no-fund
+      - name: Fetch public GitHub data
+        run: npm run fetch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Render profile cards
+        run: npm run render
+      - name: Validate SVG files
+        run: |
+          node --input-type=module <<'NODE'
+          import { readdir, readFile } from 'node:fs/promises';
+          import { join } from 'node:path';
+          import { XMLParser } from 'fast-xml-parser';
+          const parser = new XMLParser();
+          const files = (await readdir('cards')).filter(x => x.endsWith('.svg'));
+          if (files.length !== 32) throw new Error(`Expected 32 SVGs, found ${files.length}`);
+          for (const file of files) parser.parse(await readFile(join('cards', file), 'utf8'));
+          console.log(`Validated ${files.length} SVG cards.`);
+          NODE
+      - name: Commit generated cards and lockfile when changed
+        run: |
+          git add README.md cards/ package-lock.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(profile): refresh animated SVG cards"
+            git push
+          else
+            echo "No generated profile changes."
+          fi

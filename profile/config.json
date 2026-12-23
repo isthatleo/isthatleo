@@ -1,0 +1,112 @@
+{
+  "username": "isthatleo",
+  "name": "Leonard Lomude",
+  "shortName": "LEONARD",
+  "role": "Software engineer building intelligent products and systems",
+  "location": "Kampala, Uganda",
+  "portrait": "profile/assets/portrait.webp",
+  "about": [
+    {
+      "message": "Building NÅNCY / BILLION — a capable, governed AI engineering assistant",
+      "date": "now"
+    },
+    {
+      "message": "Deepening systems design, distributed systems and applied AI engineering",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped product experiences across finance, healthcare and developer tooling",
+      "date": "recently"
+    },
+    {
+      "message": "Started the software engineering journey",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "typescript",
+    "javascript",
+    "python",
+    "java",
+    "react",
+    "nextdotjs",
+    "nodedotjs",
+    "fastapi",
+    "postgresql",
+    "drizzle",
+    "docker",
+    "amazonaws",
+    "supabase",
+    "git",
+    "tailwindcss",
+    "figma"
+  ],
+  "projects": [
+    {
+      "name": "NÅNCY / BILLION",
+      "url": "https://github.com/isthatleo/automatic-octo-spork/tree/main/nancy-billion",
+      "description": "A private-first AI engineering assistant with governed tools, memory and multi-surface workflows.",
+      "language": "Python",
+      "tags": [
+        "AI systems",
+        "Agents",
+        "Platform"
+      ]
+    },
+    {
+      "name": "VoiceStudio",
+      "url": "https://github.com/isthatleo/voicestudio",
+      "description": "A voice platform for expressive speech, transcription and real-time audio workflows.",
+      "language": "Python",
+      "tags": [
+        "Voice AI",
+        "Audio",
+        "Realtime"
+      ]
+    },
+    {
+      "name": "Joan",
+      "url": "https://github.com/isthatleo/joan",
+      "description": "Healthcare software focused on connected workflows and practical care operations.",
+      "language": "TypeScript",
+      "tags": [
+        "Healthcare",
+        "Product",
+        "Web"
+      ]
+    },
+    {
+      "name": "Trade Journal",
+      "url": "https://github.com/isthatleo/trade-journal",
+      "description": "A structured trading journal for reviewing decisions, performance and execution.",
+      "language": "TypeScript",
+      "tags": [
+        "Fintech",
+        "Trading",
+        "Analytics"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "INSTAGRAM",
+      "url": "https://instagram.com/YOUR_HANDLE",
+      "icon": "instagram"
+    },
+    {
+      "label": "GITHUB",
+      "url": "https://github.com/isthatleo",
+      "icon": "github"
+    },
+    {
+      "label": "LINKEDIN",
+      "url": "https://www.linkedin.com/in/YOUR_HANDLE/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "EMAIL",
+      "url": "mailto:YOUR_EMAIL",
+      "icon": "mail"
+    }
+  ]
+}
