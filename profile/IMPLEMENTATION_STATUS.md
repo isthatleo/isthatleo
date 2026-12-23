@@ -21,3 +21,13 @@ Replace the Instagram, LinkedIn and email placeholders in `profile/config.json` 
 ## Verification
 
 The initial repository update adds source/configuration and the portrait. The first GitHub Actions run installs pinned dependencies, creates and commits `package-lock.json`, fetches live data, renders cards, validates SVG XML, and commits generated output. Dependency installation and the first hosted workflow run are not represented as locally passed tests.
+
+## Local commands
+
+```bash
+npm install
+npm run build
+npm run preview
+```
+
+The hosted workflow creates the first `package-lock.json` during its first dependency installation and commits it alongside the generated cards. Once that lockfile exists, use `npm ci` for reproducible local installs.
