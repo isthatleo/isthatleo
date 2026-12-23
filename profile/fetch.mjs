@@ -50,11 +50,13 @@ const today=new Date().toISOString().slice(0,10);
 if(days[cursor]?.date===today && days[cursor]?.contributionCount===0) cursor--;
 let current=0;
 while(cursor>=0 && days[cursor].contributionCount>0){current++;cursor--;}
+const currentStart=current?days[cursor+1]?.date??null:null;
+const currentEnd=current?days[cursor+current]?.date??null:null;
 const result={
   fetchedAt:new Date().toISOString(),username:config.username,followers:user.followers.totalCount,
   contributions:user.contributionsCollection.contributionCalendar,
   stats:{commits:user.contributionsCollection.totalCommitContributions,prs:user.contributionsCollection.totalPullRequestContributions,issues:user.contributionsCollection.totalIssueContributions,stars:repos.reduce((n,r)=>n+r.stargazerCount,0),repos:user.repositories.totalCount},
-  streaks:{current,longest:longest.length,longestStart:longest.start,longestEnd:longest.end},
+  streaks:{current,currentStart,currentEnd,longest:longest.length,longestStart:longest.start,longestEnd:longest.end},
   languages:[...languages.values()].sort((a,b)=>b.size-a.size).slice(0,8),
   repositories:repos.map(r=>({name:r.name,url:r.url,description:r.description,stars:r.stargazerCount,language:r.primaryLanguage?.name??'Other'}))
 };

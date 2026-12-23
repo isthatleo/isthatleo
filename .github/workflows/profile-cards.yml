@@ -31,21 +31,21 @@ jobs:
       - name: Fetch public GitHub data
         run: npm run fetch
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
       - name: Render profile cards
         run: npm run render
       - name: Validate SVG files
         run: |
-          node --input-type=module <<'NODE'
-          import { readdir, readFile } from 'node:fs/promises';
-          import { join } from 'node:path';
-          import { XMLParser } from 'fast-xml-parser';
-          const parser = new XMLParser();
-          const files = (await readdir('cards')).filter(x => x.endsWith('.svg'));
-          if (files.length !== 32) throw new Error(`Expected 32 SVGs, found ${files.length}`);
-          for (const file of files) parser.parse(await readFile(join('cards', file), 'utf8'));
-          console.log(`Validated ${files.length} SVG cards.`);
-          NODE
+          python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          files = sorted(Path("cards").glob("*.svg"))
+          if len(files) != 32:
+              raise SystemExit(f"Expected 32 SVGs, found {len(files)}")
+          for file in files:
+              ElementTree.parse(file)
+          print(f"Validated {len(files)} SVG cards.")
+          PY
       - name: Commit generated cards and lockfile when changed
         run: |
           git add README.md cards/ package-lock.json
