@@ -1,26 +1,26 @@
-# Profile card implementation
+# Profile card implementation status
 
-The profile is generated from `profile/config.json`. The renderer writes 32 SVGs (16 card types in light and dark themes) and rebuilds the root README.
+## Committed to `main`
 
-## Runtime
+- Node.js ES-module project configuration with exact direct dependency versions.
+- `profile/config.json` as the editable profile source.
+- `profile/fetch.mjs` for GitHub GraphQL metrics and contribution data.
+- `profile/render.mjs` for light/dark SVG card generation, portrait pixelation, icon lookup and embedded JetBrains Mono subset.
+- `profile/preview.mjs` for a local preview server.
+- The supplied portrait, optimized to WebP and stored at `profile/assets/portrait.webp`.
+- Root README wired to the light/dark card paths.
+- Daily, manual and profile-source GitHub Actions workflow with `contents: write`.
+- `.gitignore` excludes `node_modules/` and `profile/data/`.
 
-- Node.js 22, ES modules; no application framework.
-- `sharp` converts the portrait into a 40×40 contribution-grid portrait.
-- `simple-icons` supplies technology and social marks.
-- `subset-font` embeds a per-render JetBrains Mono WOFF2 subset in each SVG.
-- GitHub Actions refreshes public GitHub data daily, manually, and when profile source/configuration changes.
+## Pending verification / generation
 
-## Data integrity
+The first hosted workflow runs were created but failed before exposing any job steps or logs. Consequently, I cannot claim dependency installation, rendering, or SVG validation passed. The repository currently does not yet contain `package-lock.json` or the new generated `cards/*-light.svg` / `cards/*-dark.svg` files. The workflow is configured to create the lockfile during `npm install`, render the 32 cards, validate them, and commit generated output, but that hosted execution has not completed successfully.
 
-When `profile/data/github.json` is absent, numeric cards show a visible `SAMPLE DATA` label. The fetcher exits successfully without a token and does not write fake live data. The workflow uses the built-in `GITHUB_TOKEN`.
+The local npm registry request timed out in the implementation environment, so a complete lockfile was not fabricated.
 
 ## Remaining profile configuration
 
-Replace the Instagram, LinkedIn and email placeholders in `profile/config.json` before publishing those contact cards.
-
-## Verification
-
-The initial repository update adds source/configuration and the portrait. The first GitHub Actions run installs pinned dependencies, creates and commits `package-lock.json`, fetches live data, renders cards, validates SVG XML, and commits generated output. Dependency installation and the first hosted workflow run are not represented as locally passed tests.
+Replace the Instagram, LinkedIn and email placeholders in `profile/config.json` and the matching README links before publishing those contact destinations.
 
 ## Local commands
 
@@ -30,4 +30,4 @@ npm run build
 npm run preview
 ```
 
-The hosted workflow creates the first `package-lock.json` during its first dependency installation and commits it alongside the generated cards. Once that lockfile exists, use `npm ci` for reproducible local installs.
+After the first successful install, retain the generated `package-lock.json` and use `npm ci` for reproducible installs.
