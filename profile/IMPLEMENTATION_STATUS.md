@@ -8,6 +8,7 @@
 - Lifetime commit, pull-request and issue totals use GitHub search counts; stars are summed across all fetched owned public repositories.
 - `profile/render.mjs` for light/dark SVG card generation, portrait pixelation, icon lookup and embedded JetBrains Mono subset.
 - README generation now emits actual line breaks rather than literal backslash-n sequences.
+- The contribution calendar grid now reserves a separate right-hand column for streak totals and dates, avoiding overlap with the final calendar weeks.
 - `profile/preview.mjs` for a local preview server.
 - The supplied portrait, optimized to WebP and stored at `profile/assets/portrait.webp`.
 - Root README wired to the light/dark card paths.
@@ -16,7 +17,7 @@
 
 ## Pending verification / generation
 
-- The latest hosted workflow runs have failed before any job steps execute. GitHub reports the job with no runner assigned (runner ID 0 on completed failures), no step summaries, and no retrievable job logs. This points to a hosted runner/job-start problem rather than an observed Node or renderer failure; the exact cause is not exposed by GitHub's available run metadata.
+- The latest hosted workflow run (run `51346993679`) also failed before any job steps execute. GitHub reports the job with no runner assigned (runner ID 0 on completed failures), no step summaries, and no retrievable job logs. This points to a hosted runner/job-start problem rather than an observed Node or renderer failure; the exact cause is not exposed by GitHub's available run metadata.
 - A newer run was queued after the latest source change. It must complete before hosted dependency installation and render results can be assessed.
 - The repository still does not contain `package-lock.json` or the new generated `cards/*-light.svg` / `cards/*-dark.svg` files.
 - The workflow will create the lockfile during `npm install`, render the 32 cards, validate SVG XML, and commit generated output only when changes exist.
