@@ -19,10 +19,11 @@
 ## Pending verification / generation
 
 - Several hosted workflow runs have failed before any job steps execute. The most recent prior completed failure (`51347063397`) had no runner assigned, no step summaries, and no retrievable job logs. This points to a hosted runner/job-start problem rather than an observed Node or renderer failure; the exact cause is not exposed by GitHub's available run metadata. GitHub reports the job with no runner assigned (runner ID 0 on completed failures), no step summaries, and no retrievable job logs. This points to a hosted runner/job-start problem rather than an observed Node or renderer failure; the exact cause is not exposed by GitHub's available run metadata.
-- A new workflow run (`51349190745`) was pending at the last status check after the latest source changes. It must complete before hosted dependency installation and render results can be assessed.
+- The latest workflow run (`51349232381`, commit `df1faab`) also completed with failure before any runner was assigned or any step executed. Its job has no step summaries or retrievable logs. Repeated retries have produced the same startup failure.
 - The repository still does not contain `package-lock.json` or the new generated `cards/*-light.svg` / `cards/*-dark.svg` files.
 - The workflow will create the lockfile during `npm install`, render the 32 cards, validate SVG XML, and commit generated output only when changes exist.
-- The local npm registry request timed out in the implementation environment, so a complete lockfile was not fabricated.
+- A local Node.js 22 syntax check passed for the available implementation snapshot. The local renderer could not start because `sharp` and the other pinned dependencies are not installed; npm registry access is unavailable from this environment, so a complete lockfile was not fabricated.
+- The 32 locally generated SVG draft files each parsed as valid XML; all 16 README image references resolved to existing local files and both theme variants were present. These are preview drafts, not output from the production Node renderer.
 
 ## Remaining profile configuration
 
