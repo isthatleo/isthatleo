@@ -7,7 +7,7 @@ if (!token) {
   process.exit(0);
 }
 const config = JSON.parse(await fs.readFile(new URL('./config.json', import.meta.url), 'utf8'));
-const query = \`query Profile($login: String!) {
+const query = `query Profile($login: String!) {
   user(login: $login) {
     followers { totalCount }
     contributionsCollection {
@@ -23,13 +23,13 @@ const query = \`query Profile($login: String!) {
   }
   pullRequests: search(query: "author:isthatleo type:pr", type: ISSUE, first: 1) { issueCount }
   issues: search(query: "author:isthatleo type:issue", type: ISSUE, first: 1) { issueCount }
-}\`;
+}`;
 const response = await fetch('https://api.github.com/graphql', {
   method: 'POST',
-  headers: {Authorization: \`Bearer \${token}\`, 'Content-Type':'application/json', 'User-Agent':'isthatleo-profile-cards'},
+  headers: {Authorization: `Bearer ${token}`, 'Content-Type':'application/json', 'User-Agent':'isthatleo-profile-cards'},
   body: JSON.stringify({query, variables:{login:config.username}})
 });
-if (!response.ok) throw new Error(\`GitHub GraphQL returned \${response.status}: \${await response.text()}\`);
+if (!response.ok) throw new Error(`GitHub GraphQL returned ${response.status}: ${await response.text()}`);
 const payload = await response.json();
 if (payload.errors?.length) throw new Error(payload.errors.map(x=>x.message).join('; '));
 const user = payload.data.user;
